@@ -62,7 +62,13 @@ export const Page1Intro: React.FC<Page1IntroProps> = ({
   return (
     <div className="min-h-screen w-full flex flex-col items-center justify-center px-3 sm:px-6 pt-16 sm:pt-28 pb-12 sm:pb-20 text-stone-100 relative z-20">
       {/* Floating Video, Photo & Love Text Frames */}
-      <FloatingLoveFrames theme={theme} isEditMode={isEditMode} onOpenEditStudio={onOpenEditStudio} />
+      <FloatingLoveFrames
+        theme={theme}
+        isEditMode={isEditMode}
+        onOpenEditStudio={onOpenEditStudio}
+        items={floatingItems}
+        onUpdateItems={onUpdateFloatingItems}
+      />
 
       <div className="w-full max-w-4xl mx-auto flex flex-col items-center">
         {/* Top greeting badge */}
