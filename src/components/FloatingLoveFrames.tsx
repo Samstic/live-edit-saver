@@ -201,7 +201,8 @@ export const FloatingLoveFrames: React.FC<FloatingLoveFramesProps> = ({
   onOpenEditStudio,
 }) => {
   const [internalItems, setInternalItems] = useState<FloatingItem[]>(() => {
-    const saved = localStorage.getItem('romantic_floating_items');
+    if (typeof window === 'undefined') return DEFAULT_FLOATING_ITEMS;
+    const saved = window.localStorage.getItem('romantic_floating_items');
     if (saved) {
       try {
         return JSON.parse(saved);
