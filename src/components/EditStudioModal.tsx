@@ -26,7 +26,6 @@ import {
 import { LoveMessageData, MemoryCard, LovePromise, ThemeMode } from '../types';
 import { romanticSynth } from '../utils/romanticAudio';
 import { formatMediaUrl, fileToBase64 } from '../utils/mediaUtils';
-import { SupabaseTestComponent } from './SupabaseTestComponent';
 import { DEFAULT_FLOATING_ITEMS } from './FloatingLoveFrames';
 
 interface FloatingItem {
