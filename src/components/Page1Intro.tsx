@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Sparkles, Heart, Music, Edit3, ArrowRight, Check, Smile, Star, Flame } from 'lucide-react';
 import { LoveMessageData, MemoryCard, ThemeMode } from '../types';
 import { romanticSynth } from '../utils/romanticAudio';
-import { FloatingLoveFrames } from './FloatingLoveFrames';
+import { FloatingLoveFrames, FloatingItem } from './FloatingLoveFrames';
 
 interface Page1IntroProps {
   data: LoveMessageData;
@@ -11,6 +11,8 @@ interface Page1IntroProps {
   theme?: ThemeMode;
   isEditMode?: boolean;
   onOpenEditStudio?: () => void;
+  floatingItems?: FloatingItem[];
+  onUpdateFloatingItems?: (items: FloatingItem[]) => void;
 }
 
 export const Page1Intro: React.FC<Page1IntroProps> = ({
@@ -20,6 +22,8 @@ export const Page1Intro: React.FC<Page1IntroProps> = ({
   theme = 'dark',
   isEditMode = false,
   onOpenEditStudio,
+  floatingItems,
+  onUpdateFloatingItems,
 }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [editRecipient, setEditRecipient] = useState(data.recipientName);
@@ -58,7 +62,13 @@ export const Page1Intro: React.FC<Page1IntroProps> = ({
   return (
     <div className="min-h-screen w-full flex flex-col items-center justify-center px-3 sm:px-6 pt-16 sm:pt-28 pb-12 sm:pb-20 text-stone-100 relative z-20">
       {/* Floating Video, Photo & Love Text Frames */}
-      <FloatingLoveFrames theme={theme} isEditMode={isEditMode} onOpenEditStudio={onOpenEditStudio} />
+      <FloatingLoveFrames
+        theme={theme}
+        isEditMode={isEditMode}
+        onOpenEditStudio={onOpenEditStudio}
+        items={floatingItems}
+        onUpdateItems={onUpdateFloatingItems}
+      />
 
       <div className="w-full max-w-4xl mx-auto flex flex-col items-center">
         {/* Top greeting badge */}
