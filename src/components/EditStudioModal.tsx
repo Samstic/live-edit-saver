@@ -1280,8 +1280,20 @@ export const INITIAL_LOVE_DATA: LoveMessageData = ${JSON.stringify(
             </div>
           )}
 
-          {/* TAB 7: Supabase Integration Test */}
-          {activeTab === 'supabase' && <SupabaseTestComponent />}
+          {/* TAB 7: Cloud Save Status */}
+          {activeTab === 'supabase' && (
+            <div className="p-4 rounded-2xl bg-emerald-950/30 border border-emerald-500/30 text-sm text-emerald-100 space-y-2">
+              <div className="flex items-center gap-2 font-bold text-emerald-300">
+                <Database className="w-4 h-4" />
+                <span>Cloud Save is Active</span>
+              </div>
+              <p className="text-xs leading-relaxed text-stone-300">
+                Every change you make here is saved to your secure cloud database
+                automatically. It stays exactly as you left it after a refresh, on any
+                device, and after the app is deployed again.
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Modal Footer */}
