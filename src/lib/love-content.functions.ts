@@ -8,6 +8,7 @@ import { createServerFn } from "@tanstack/react-start";
 
 const ROW_ID = "main";
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function getAdmin() {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   return supabaseAdmin;
@@ -24,15 +25,15 @@ export const loadLoveContent = createServerFn({ method: "GET" }).handler(async (
   if (error) throw new Error(error.message);
 
   return {
-    content: (data?.content ?? {}) as Record<string, unknown>,
-    floatingItems: (data?.floating_items ?? null) as unknown[] | null,
+    content: (data?.content ?? {}) as any,
+    floatingItems: (data?.floating_items ?? null) as any,
   };
 });
 
 type SavePayload = {
   passcode: string;
-  content?: Record<string, unknown>;
-  floatingItems?: unknown[];
+  content?: any;
+  floatingItems?: any;
 };
 
 export const saveLoveContent = createServerFn({ method: "POST" })
@@ -53,7 +54,7 @@ export const saveLoveContent = createServerFn({ method: "POST" })
 
     if (readError) throw new Error(readError.message);
 
-    const current = (row?.content ?? {}) as Record<string, unknown>;
+    const current = (row?.content ?? {}) as any;
     const storedPasscode = String(current["passcode"] ?? "love123");
 
     if (data.passcode.trim().toLowerCase() !== storedPasscode.trim().toLowerCase()) {
