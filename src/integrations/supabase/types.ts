@@ -14,7 +14,27 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      love_page: {
+        Row: {
+          content: Json
+          floating_items: Json
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          content?: Json
+          floating_items?: Json
+          id: string
+          updated_at?: string
+        }
+        Update: {
+          content?: Json
+          floating_items?: Json
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
