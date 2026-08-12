@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Sparkles, Heart, Music, Edit3, ArrowRight, Check, Smile, Star, Flame } from 'lucide-react';
 import { LoveMessageData, MemoryCard, ThemeMode } from '../types';
 import { romanticSynth } from '../utils/romanticAudio';
-import { FloatingLoveFrames } from './FloatingLoveFrames';
+import { FloatingLoveFrames, FloatingItem } from './FloatingLoveFrames';
 
 interface Page1IntroProps {
   data: LoveMessageData;
