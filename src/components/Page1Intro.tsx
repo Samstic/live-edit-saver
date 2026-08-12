@@ -11,6 +11,8 @@ interface Page1IntroProps {
   theme?: ThemeMode;
   isEditMode?: boolean;
   onOpenEditStudio?: () => void;
+  floatingItems?: FloatingItem[];
+  onUpdateFloatingItems?: (items: FloatingItem[]) => void;
 }
 
 export const Page1Intro: React.FC<Page1IntroProps> = ({
@@ -20,6 +22,8 @@ export const Page1Intro: React.FC<Page1IntroProps> = ({
   theme = 'dark',
   isEditMode = false,
   onOpenEditStudio,
+  floatingItems,
+  onUpdateFloatingItems,
 }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [editRecipient, setEditRecipient] = useState(data.recipientName);
