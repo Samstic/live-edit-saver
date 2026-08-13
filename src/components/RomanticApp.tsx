@@ -149,24 +149,26 @@ export function RomanticApp() {
         </div>
       )}
 
-      {/* Romantic Luxury Pink & Gold Atmospheric Background */}
+      {/* Romantic Luxury Pink & Gold Atmospheric Background
+          (lighter blur radius + no pulsing on mid-range mobiles) */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-        {/* Subtle radial pink & champagne gold atmospheric lights with gentle pulse */}
         <div
-          className={`absolute top-[-10%] left-[20%] w-[500px] h-[500px] rounded-full blur-[150px] animate-pulse duration-7000 transition-opacity ${
-            theme === 'light' ? 'bg-pink-300/35' : 'bg-pink-500/18'
-          }`}
+          className={`absolute top-[-10%] left-[20%] w-[320px] h-[320px] sm:w-[500px] sm:h-[500px] rounded-full ${
+            lowPower ? 'blur-[70px]' : 'blur-[150px] animate-pulse duration-7000'
+          } ${theme === 'light' ? 'bg-pink-300/35' : 'bg-pink-500/18'}`}
         />
         <div
-          className={`absolute bottom-[-15%] right-[15%] w-[600px] h-[600px] rounded-full blur-[160px] animate-pulse duration-5000 transition-opacity ${
-            theme === 'light' ? 'bg-rose-300/30' : 'bg-rose-500/16'
-          }`}
+          className={`absolute bottom-[-15%] right-[15%] w-[360px] h-[360px] sm:w-[600px] sm:h-[600px] rounded-full ${
+            lowPower ? 'blur-[70px]' : 'blur-[160px] animate-pulse duration-5000'
+          } ${theme === 'light' ? 'bg-rose-300/30' : 'bg-rose-500/16'}`}
         />
-        <div
-          className={`absolute top-[45%] right-[35%] w-[450px] h-[450px] rounded-full blur-[140px] animate-pulse duration-10000 transition-opacity ${
-            theme === 'light' ? 'bg-amber-300/30' : 'bg-amber-400/14'
-          }`}
-        />
+        {!lowPower && (
+          <div
+            className={`absolute top-[45%] right-[35%] w-[450px] h-[450px] rounded-full blur-[140px] animate-pulse duration-10000 ${
+              theme === 'light' ? 'bg-amber-300/30' : 'bg-amber-400/14'
+            }`}
+          />
+        )}
         {/* Subtle minimalist gradient overlay */}
         <div
           className={`absolute inset-0 bg-gradient-to-b transition-colors duration-500 ${
@@ -178,7 +180,7 @@ export function RomanticApp() {
       </div>
 
       {/* Floating Loves (Hearts & Sparkles floating up from bottom + Automatic background stars/bursts + Touch Bursts) */}
-      <FloatingLoves density="romantic" interactive={true} theme={theme} />
+      <FloatingLoves density={lowPower ? 'subtle' : 'romantic'} interactive={true} theme={theme} />
 
       {/* Secret Passcode Protection Modal */}
       <SecretPasscodeModal
@@ -192,19 +194,24 @@ export function RomanticApp() {
         theme={theme}
       />
 
-      {/* Edit Studio Modal */}
-      <EditStudioModal
-        isOpen={showEditStudio}
-        onClose={() => setShowEditStudio(false)}
-        data={loveData}
-        onUpdateData={handleUpdateLoveData}
-        floatingItems={floatingItems}
-        onUpdateFloatingItems={(newItems) => {
-          setFloatingItems(newItems);
-          persist(loveData.passcode || 'love123', { floatingItems: newItems });
-        }}
-        theme={theme}
-      />
+      {/* Edit Studio Modal — only downloaded once the creator unlocks it */}
+      {showEditStudio && (
+        <Suspense fallback={null}>
+          <EditStudioModal
+            isOpen={showEditStudio}
+            onClose={() => setShowEditStudio(false)}
+            data={loveData}
+            onUpdateData={handleUpdateLoveData}
+            floatingItems={floatingItems}
+            onUpdateFloatingItems={(newItems) => {
+              setFloatingItems(newItems);
+              persist(loveData.passcode || 'love123', { floatingItems: newItems });
+            }}
+            theme={theme}
+          />
+        </Suspense>
+      )}
+
 
 
       {/* Cloud save status indicator */}
