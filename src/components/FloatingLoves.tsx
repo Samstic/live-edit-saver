@@ -74,7 +74,12 @@ const FloatingLovesComponent: React.FC<FloatingLovesProps> = ({
   const [shootingStars, setShootingStars] = useState<ShootingStar[]>([]);
   const [autoBursts, setAutoBursts] = useState<BurstParticle[]>([]);
 
+  const lowPower = useLowPowerDevice();
+  const pageVisible = usePageVisible();
+  const animationsOn = pageVisible;
+
   const colorClasses = theme === 'light' ? LIGHT_COLOR_CLASSES : DARK_COLOR_CLASSES;
+
 
   const createParticle = useCallback((customX?: number): FloatingLoveParticle => {
     const symbol = LOVE_SYMBOLS[Math.floor(Math.random() * LOVE_SYMBOLS.length)];
