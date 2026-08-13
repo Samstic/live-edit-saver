@@ -253,7 +253,7 @@ const FloatingLovesComponent: React.FC<FloatingLovesProps> = ({
         };
       });
 
-      setBursts((prev) => [...prev.slice(-25), ...newBursts]);
+      setBursts((prev) => [...prev.slice(lowPower ? -10 : -25), ...newBursts]);
 
       setTimeout(() => {
         setBursts((prev) => prev.filter((b) => !newBursts.some((nb) => nb.id === b.id)));
@@ -261,10 +261,11 @@ const FloatingLovesComponent: React.FC<FloatingLovesProps> = ({
 
       // Also add a new rising ambient love particle near that horizontal coordinate
       const xPercent = (clientX / window.innerWidth) * 100;
-      setParticles((prev) => [...prev.slice(-35), createParticle(xPercent)]);
+      setParticles((prev) => [...prev.slice(lowPower ? -14 : -35), createParticle(xPercent)]);
     },
-    [interactive, createParticle, colorClasses, theme]
+    [interactive, createParticle, colorClasses, theme, lowPower]
   );
+
 
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
