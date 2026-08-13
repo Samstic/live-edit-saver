@@ -233,7 +233,7 @@ const FloatingLovesComponent: React.FC<FloatingLovesProps> = ({
       }, 900);
 
       // Create a cluster of 5 burst love particles shooting out from the touch point
-      const newBursts: BurstParticle[] = Array.from({ length: 5 }, (_, i) => {
+      const newBursts: BurstParticle[] = Array.from({ length: lowPower ? 3 : 5 }, (_, i) => {
         const angle = (i * 72 + Math.random() * 30) * (Math.PI / 180);
         const distance = Math.floor(Math.random() * 70) + 45;
         const tx = Math.cos(angle) * distance;
