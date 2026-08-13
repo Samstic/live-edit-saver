@@ -268,6 +268,11 @@ export function RomanticApp() {
                 theme={theme}
                 isEditMode={isEditMode}
                 onOpenEditStudio={handleRequestEditStudio}
+                floatingItems={floatingItems}
+                onUpdateFloatingItems={(items) => {
+                  setFloatingItems(items);
+                  persist(loveData.passcode || 'love123', { floatingItems: items });
+                }}
               />
             </motion.div>
           )}
