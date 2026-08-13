@@ -1,6 +1,8 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { FloatingLoveParticle, ThemeMode } from '../types';
 import { romanticSynth } from '../utils/romanticAudio';
+import { useLowPowerDevice, usePageVisible } from '../hooks/useLowPowerDevice';
+
 
 interface FloatingLovesProps {
   density?: 'subtle' | 'romantic' | 'shower';
@@ -72,7 +74,12 @@ const FloatingLovesComponent: React.FC<FloatingLovesProps> = ({
   const [shootingStars, setShootingStars] = useState<ShootingStar[]>([]);
   const [autoBursts, setAutoBursts] = useState<BurstParticle[]>([]);
 
+  const lowPower = useLowPowerDevice();
+  const pageVisible = usePageVisible();
+  const animationsOn = pageVisible;
+
   const colorClasses = theme === 'light' ? LIGHT_COLOR_CLASSES : DARK_COLOR_CLASSES;
+
 
   const createParticle = useCallback((customX?: number): FloatingLoveParticle => {
     const symbol = LOVE_SYMBOLS[Math.floor(Math.random() * LOVE_SYMBOLS.length)];
@@ -95,28 +102,38 @@ const FloatingLovesComponent: React.FC<FloatingLovesProps> = ({
     };
   }, [colorClasses]);
 
-  // 1. Ambient rising love particles
+  // 1. Ambient rising love particles (scaled down on mid-range mobiles)
   useEffect(() => {
-    const count = density === 'subtle' ? 14 : density === 'romantic' ? 22 : 32;
+    const base = density === 'subtle' ? 14 : density === 'romantic' ? 22 : 32;
+    const count = lowPower ? Math.max(6, Math.round(base * 0.4)) : base;
     const initial: FloatingLoveParticle[] = Array.from({ length: count }, () => createParticle());
     setParticles(initial);
 
-    const interval = setInterval(() => {
-      setParticles((prev) => {
-        const next = [...prev];
-        if (next.length >= count + 8) {
-          next.shift();
-        }
-        next.push(createParticle());
-        return next;
-      });
-    }, 1800);
+    if (!animationsOn) return;
+
+    const interval = setInterval(
+      () => {
+        setParticles((prev) => {
+          const next = [...prev];
+          if (next.length >= count + (lowPower ? 3 : 8)) {
+            next.shift();
+          }
+          next.push(createParticle());
+          return next;
+        });
+      },
+      lowPower ? 3200 : 1800,
+    );
 
     return () => clearInterval(interval);
-  }, [density, createParticle]);
+  }, [density, createParticle, lowPower, animationsOn]);
 
-  // 2. Automatic Background Shooting Love Stars (every 4 seconds)
+  // 2. Automatic Background Shooting Love Stars (skipped on low-power devices)
   useEffect(() => {
+    if (lowPower || !animationsOn) {
+      setShootingStars([]);
+      return;
+    }
     const starInterval = setInterval(() => {
       const id = `shooting-${Date.now()}-${particleCounter++}`;
       const newStar: ShootingStar = {
@@ -136,10 +153,14 @@ const FloatingLovesComponent: React.FC<FloatingLovesProps> = ({
     }, 4000);
 
     return () => clearInterval(starInterval);
-  }, [colorClasses]);
+  }, [colorClasses, lowPower, animationsOn]);
 
-  // 3. Automatic Background Love Bursts without needing touch (every 3.2 seconds)
+  // 3. Automatic Background Love Bursts (skipped on low-power devices)
   useEffect(() => {
+    if (lowPower || !animationsOn) {
+      setAutoBursts([]);
+      return;
+    }
     const autoBurstInterval = setInterval(() => {
       const uid = `auto-${Date.now()}-${particleCounter++}`;
       const randomX = Math.floor(Math.random() * (window.innerWidth * 0.8)) + window.innerWidth * 0.1;
@@ -173,7 +194,8 @@ const FloatingLovesComponent: React.FC<FloatingLovesProps> = ({
     }, 3200);
 
     return () => clearInterval(autoBurstInterval);
-  }, [colorClasses]);
+  }, [colorClasses, lowPower, animationsOn]);
+
 
   // 4. Touch & Click reaction anywhere on screen
   const handleTouchOrClick = useCallback(
@@ -211,7 +233,7 @@ const FloatingLovesComponent: React.FC<FloatingLovesProps> = ({
       }, 900);
 
       // Create a cluster of 5 burst love particles shooting out from the touch point
-      const newBursts: BurstParticle[] = Array.from({ length: 5 }, (_, i) => {
+      const newBursts: BurstParticle[] = Array.from({ length: lowPower ? 3 : 5 }, (_, i) => {
         const angle = (i * 72 + Math.random() * 30) * (Math.PI / 180);
         const distance = Math.floor(Math.random() * 70) + 45;
         const tx = Math.cos(angle) * distance;
@@ -231,7 +253,7 @@ const FloatingLovesComponent: React.FC<FloatingLovesProps> = ({
         };
       });
 
-      setBursts((prev) => [...prev.slice(-25), ...newBursts]);
+      setBursts((prev) => [...prev.slice(lowPower ? -10 : -25), ...newBursts]);
 
       setTimeout(() => {
         setBursts((prev) => prev.filter((b) => !newBursts.some((nb) => nb.id === b.id)));
@@ -239,10 +261,11 @@ const FloatingLovesComponent: React.FC<FloatingLovesProps> = ({
 
       // Also add a new rising ambient love particle near that horizontal coordinate
       const xPercent = (clientX / window.innerWidth) * 100;
-      setParticles((prev) => [...prev.slice(-35), createParticle(xPercent)]);
+      setParticles((prev) => [...prev.slice(lowPower ? -14 : -35), createParticle(xPercent)]);
     },
-    [interactive, createParticle, colorClasses, theme]
+    [interactive, createParticle, colorClasses, theme, lowPower]
   );
+
 
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
