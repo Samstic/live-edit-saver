@@ -1,6 +1,8 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { FloatingLoveParticle, ThemeMode } from '../types';
 import { romanticSynth } from '../utils/romanticAudio';
+import { useLowPowerDevice, usePageVisible } from '../hooks/useLowPowerDevice';
+
 
 interface FloatingLovesProps {
   density?: 'subtle' | 'romantic' | 'shower';
