@@ -28,6 +28,8 @@ export function RomanticApp() {
   const [showEditStudio, setShowEditStudio] = useState<boolean>(false);
   const [showPasscodeModal, setShowPasscodeModal] = useState<boolean>(false);
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
+  const lowPower = useLowPowerDevice();
+
 
   // Floating items state
   const [floatingItems, setFloatingItems] = useState<FloatingItem[]>(DEFAULT_FLOATING_ITEMS);
