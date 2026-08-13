@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Sun, Moon, Edit3, Lock, Check } from 'lucide-react';
 import { PageId, LoveMessageData, HonestReplyState, ThemeMode } from '../types';
@@ -9,10 +9,16 @@ import { FloatingLoves } from './FloatingLoves';
 import { Page1Intro } from './Page1Intro';
 import { Page2Message } from './Page2Message';
 import { Page3Reply } from './Page3Reply';
-import { EditStudioModal } from './EditStudioModal';
 import { SecretPasscodeModal } from './SecretPasscodeModal';
 import { FloatingItem, DEFAULT_FLOATING_ITEMS } from './FloatingLoveFrames';
 import { loadLoveContent, saveLoveContent } from '../lib/love-content.functions';
+import { useLowPowerDevice } from '../hooks/useLowPowerDevice';
+
+// The Edit Studio is creator-only and heavy — load it on demand so visitors never download it
+const EditStudioModal = lazy(() =>
+  import('./EditStudioModal').then((m) => ({ default: m.EditStudioModal })),
+);
+
 
 export function RomanticApp() {
   const [currentPage, setCurrentPage] = useState<PageId>('intro');
